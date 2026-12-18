@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: documec-db
+    environment:
+      POSTGRES_DB: documec
+      POSTGRES_USER: documec
+      POSTGRES_PASSWORD: documec
+    ports:
+      # 5433 en el host para no chocar con un PostgreSQL local en 5432.
+      - "5433:5432"
+    volumes:
+      - documec_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U documec -d documec"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  documec_pgdata:
