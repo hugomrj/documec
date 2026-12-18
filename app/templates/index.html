@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Archivo Central{% endblock %}
+
+{% block content %}
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+      <div>Archivo Central</div>
+    </div>
+    <nav id="nav" class="g4"></nav>
+    
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb" id="crumb"></div>
+      <div class="user">
+        <div class="user__txt"><b>Ana Gómez</b><span>Administradora</span></div>
+        <div class="avatar">AG</div>
+      </div>
+    </header>
+    <div id="view" class="view"></div>
+  </main>
+  <nav class="bottomnav" id="bnav"></nav>
+</div>
+<div id="toast"></div>
+<input id="file-input" type="file" multiple hidden accept=".pdf,.docx,.xlsx,.txt,.md,.markdown,.csv,.png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp">
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/app.js') }}"></script>
+{% endblock %}

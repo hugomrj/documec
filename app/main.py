@@ -1,17 +1,21 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
 from .config import settings
 from .database import SessionLocal, init_db
 from .routers import ask, documents
 from .services.storage import migrate_legacy
 
-STATIC_DIR = Path(__file__).resolve().parent / "static"
+BASE_DIR = Path(__file__).resolve().parent
+STATIC_DIR = BASE_DIR / "static"
+TEMPLATES_DIR = BASE_DIR / "templates"
+
+templates = Jinja2Templates(directory=TEMPLATES_DIR)
 
 
 @asynccontextmanager
@@ -56,8 +60,5 @@ if STATIC_DIR.exists():
 
 
 @app.get("/", include_in_schema=False)
-def index():
-    html = STATIC_DIR / "index.html"
-    if html.exists():
-        return FileResponse(html)
-    return {"message": "Frontend no encontrado. Abre /docs para usar la API."}
+def index(request: Request):
+    return templates.TemplateResponse(request=request, name="index.html", context={})

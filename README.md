@@ -153,8 +153,8 @@ uvicorn app.main:app --reload
 - Otro puerto: `uvicorn app.main:app --reload --port 8001`.
 - Para entrar desde el celular u otro equipo de la red: `--host 0.0.0.0` y abre
   `http://<tu-ip>:8000`.
-- Los cambios en `app/static/index.html` se ven al recargar la página; los cambios en Python
-  los aplica `--reload`.
+- Los cambios en `app/templates/*.html`, `app/static/css/styles.css` y `app/static/js/app.js`
+  se ven al recargar la página; los cambios en Python los aplica `--reload`.
 
 ### Documentos de ejemplo
 
@@ -245,7 +245,7 @@ automáticamente; los archivos en disco sí son los mismos en ambos casos.
 
 ```
 app/
-  main.py              # FastAPI, CORS, montaje de /static
+  main.py              # FastAPI, CORS, render de plantillas y montaje de /static
   config.py            # ajustes (variables de entorno / .env)
   database.py          # engine, sesión y creación de tablas
   models.py            # Document, Chunk
@@ -258,10 +258,27 @@ app/
     extract.py         # extracción de texto y render a Markdown
     classify.py        # clasificación por reglas
     qa.py              # chunking, recuperación y respuesta con citas
-  static/index.html    # interfaz (HTML + CSS + JS sin build)
+  templates/
+    base.html          # esqueleto HTML común (head, CSS y bloques de Jinja2)
+    index.html         # interfaz (extiende base.html)
+  static/
+    css/styles.css     # estilos
+    js/app.js          # lógica de la interfaz (consume la API)
 scripts/seed_demo.py   # datos de ejemplo
 storage/               # base SQLite y originales (ignorado por git)
 ```
+
+### Frontend: plantillas y assets
+
+- `app/templates/base.html` define el `<head>`, la hoja de estilos y los bloques
+  `content` / `scripts` que usan las páginas.
+- `app/templates/index.html` extiende `base.html` y define el marcado de la interfaz
+  (sidebar, topbar y el contenedor `#view` que el JavaScript va llenando).
+- `app/static/css/styles.css` contiene todos los estilos.
+- `app/static/js/app.js` contiene toda la lógica: navegación entre vistas, subida,
+  biblioteca, búsqueda, revisión, asistente y configuración.
+- FastAPI renderiza `/` con `Jinja2Templates` y sirve los assets bajo `/static`.
+  No hay paso de build: se editan los archivos y se recarga el navegador.
 
 ## API
 
